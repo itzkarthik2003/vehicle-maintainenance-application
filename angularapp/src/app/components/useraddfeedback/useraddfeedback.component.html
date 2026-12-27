@@ -1,0 +1,43 @@
+<app-navbar></app-navbar>
+<div class="feedback-section">
+	<div class="overlay"></div>
+	<div class="feedback-form-container container mt-5 position-relative">
+		<h2 class="mb-4 text-gradient">Feedback</h2>
+
+		<form [formGroup]="feedbackForm" (ngSubmit)="submitFeedback()">
+			<div class="form-group mb-3">
+				<label for="message">Feedback Message:</label>
+				<textarea id="message" formControlName="message" rows="4" placeholder="Enter your feedback"
+					class="form-control"></textarea>
+			</div>
+
+			<div class="form-group mb-4">
+				<label for="rating">Rating (1-5):</label>
+				<input type="number" id="rating" formControlName="rating" class="form-control" />
+			</div>
+
+			<button type="submit" [disabled]="feedbackForm.invalid" class="btn btn-success w-100">
+				Submit Feedback
+			</button>
+		</form>
+	</div>
+</div>
+
+<!-- Green Success Modal -->
+<div class="modal fade show d-block" *ngIf="showSuccessModal" style="background-color: rgba(0, 0, 0, 0.5);">
+	<div class="modal-dialog">
+		<div class="modal-content border-success">
+			<div class="modal-header bg-success text-white">
+				<h5 class="modal-title">Success</h5>
+				<button type="button" class="btn-close btn-close-white" (click)="closeSuccessModal()"
+					aria-label="Close"></button>
+			</div>
+			<div class="modal-body">
+				<p>Your feedback has been submitted successfully!</p>
+			</div>
+			<div class="modal-footer">
+				<button class="btn btn-success" (click)="closeSuccessModal()">OK</button>
+			</div>
+		</div>
+	</div>
+</div>

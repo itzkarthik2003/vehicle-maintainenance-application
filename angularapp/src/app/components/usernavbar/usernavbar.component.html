@@ -1,0 +1,66 @@
+<nav class="user-navbar navbar navbar-expand-lg navbar-dark bg-dark px-4 py-2 shadow-sm">
+	<div class="d-flex align-items-center me-auto">
+		<div class="user-info btn btn-outline-light me-4">
+			<i class="fas fa-user-circle me-2"></i>{{ username }} / {{ role }}
+		</div>
+	</div>
+
+	<ul class="navbar-nav ms-auto d-flex align-items-center gap-3">
+		<li class="nav-item">
+			<a class="nav-link text-light" routerLink="/home">
+				<i class="fas fa-home me-1"></i> Home
+			</a>
+		</li>
+
+		<li class="nav-item dropdown">
+			<a class="nav-link dropdown-toggle text-light" href="#" data-bs-toggle="dropdown">
+				<i class="fas fa-calendar-alt me-1"></i> Appointments
+			</a>
+			<ul class="dropdown-menu dropdown-menu-dark">
+				<li><a class="dropdown-item" routerLink="/user/addappointment"><i class="fas fa-plus-circle me-2"></i>
+						Book Appointment</a></li>
+				<li><a class="dropdown-item" routerLink="/user/viewappointment"><i class="fas fa-eye me-2"></i> View
+						Appointment</a></li>
+			</ul>
+		</li>
+
+		<li class="nav-item dropdown">
+			<a class="nav-link dropdown-toggle text-light" href="#" data-bs-toggle="dropdown">
+				<i class="fas fa-comment-dots me-1"></i> Feedback
+			</a>
+			<ul class="dropdown-menu dropdown-menu-dark">
+				<li><a class="dropdown-item" routerLink="/user/addfeedback"><i class="fas fa-edit me-2"></i> Add
+						Feedback</a></li>
+				<li><a class="dropdown-item" routerLink="/user/viewfeedback"><i class="fas fa-list me-2"></i> My
+						Feedbacks</a></li>
+			</ul>
+		</li>
+
+		<li class="nav-item">
+			<a class="nav-link text-light" routerLink="/profile">
+				<i class="fas fa-user-circle" style="font-size: 1.5rem; color: #dc3545;"></i>
+			</a>
+		</li>
+
+		<li class="nav-item">
+			<button type="button" class="btn btn-danger" (click)="showLogoutModal()">
+				<i class="fas fa-sign-out-alt me-1"></i> Logout
+			</button>
+		</li>
+	</ul>
+</nav>
+
+<!-- Logout Modal -->
+<div class="modal fade" id="logoutModal" tabindex="-1" aria-labelledby="logoutModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-dialog-centered">
+		<div class="modal-content text-center py-4">
+			<div class="modal-body">
+				<p class="mb-3">Are you sure you want to logout?</p>
+				<div class="d-flex justify-content-center gap-3 mt-3">
+					<button type="button" class="btn btn-success" (click)="confirmLogout()">Yes, Logout</button>
+					<button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cancel</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

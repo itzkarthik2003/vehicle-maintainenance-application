@@ -1,0 +1,166 @@
+.services-section {
+	position: relative;
+	min-height: 100vh;
+	background-image: url('angularapp/src/assets/background.webp');
+	background-color: #121212;
+	/* Replace with actual image path */
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+	padding: 10px 0;
+}
+
+.services-section .overlay {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background-color: rgba(0, 0, 0, 0.5);
+	/* 50% transparent black */
+	z-index: 1;
+}
+
+.services-section .container {
+	position: relative;
+	z-index: 2;
+}
+
+.white-line {
+	width: 100%;
+	height: 3px;
+	background-color: white;
+	box-shadow: 0 0 8px white, 0 0 16px white, 0 0 24px white;
+	border-radius: 2px;
+	margin-bottom: 20px;
+	animation: whiteGlow 1.5s infinite alternate;
+}
+
+/* Optional glowing animation */
+@keyframes whiteGlow {
+	from {
+		box-shadow: 0 0 10px white, 0 0 20px white;
+	}
+
+	to {
+		box-shadow: 0 0 20px white, 0 0 40px white;
+	}
+}
+
+.table-blue {
+	background-color: #007bff;
+	/* Bootstrap primary blue */
+	color: white;
+}
+
+/* Fade-in and zoom effect for table */
+@keyframes zoomFade {
+	from {
+		opacity: 0;
+		transform: scale(0.95);
+	}
+
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+.table-animate {
+	animation: zoomFade 0.6s ease-out;
+}
+
+/* Header animation */
+@keyframes slideDown {
+	from {
+		opacity: 0;
+		transform: translateY(-20px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.animated-header {
+	animation: slideDown 0.6s ease-out;
+}
+
+/* Row hover glow */
+.custom-table tbody tr:hover {
+	background-color: #f9f9f9;
+	box-shadow: 0 0 10px rgba(0, 123, 255, 0.2);
+	transition: box-shadow 0.3s ease;
+}
+
+/* Table styling */
+.custom-table {
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+.status-approved {
+	color: green;
+	font-weight: bold;
+}
+
+.status-pending {
+	color: red;
+	font-style: italic;
+}
+
+.alert-info {
+	background-color: #1e1e2f;
+	color: #ccc;
+	border: 1px solid #444;
+}
+
+.text-gradient {
+	background: linear-gradient(90deg, #ff6a00, #ee0979);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	font-weight: bold;
+}
+
+.gradient-approved {
+	background: linear-gradient(135deg, #28a745, #1dc942);
+	color: white;
+}
+
+.gradient-pending {
+	background: linear-gradient(135deg, #ffc107, #ff9800);
+	color: white;
+}
+
+.gradient-rejected {
+	background: linear-gradient(135deg, #dc3545, #c4303f);
+	color: white;
+}
+
+.gradient-cancelled {
+	background: linear-gradient(135deg, #17a2b8, #25a1b4);
+	color: white;
+}
+
+.gradient-completed {
+	background: linear-gradient(135deg, #7017b8, #5925b4);
+	color: white;
+}
+
+.form-select {
+	background-color: #2a2a3b;
+	color: #ffffff;
+	border: 1px solid #444;
+}
+
+.form-select:focus {
+	border-color: white;
+	box-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+}
+
+label.fw-bold {
+	color: white;
+	text-shadow: 0 0 5px rgba(255, 255, 255, 0.6);
+}

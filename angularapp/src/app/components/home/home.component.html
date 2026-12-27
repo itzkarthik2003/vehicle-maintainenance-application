@@ -1,0 +1,232 @@
+<app-navbar></app-navbar>
+
+<div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
+	<div class="carousel-inner">
+		<div class="carousel-item position-relative">
+			<img src="assets/car9.jpg" alt="Peace of Mind" class="img-fluid w-100 h-100 object-fit-cover">
+			<div class="carousel-overlay">
+				<h2>Reliable Car Service</h2>
+				<p>Ensure safety and performance with regular maintenance.</p>
+				<button class="custom-btn" (click)="handleCarouselAction()">
+					{{ role === 'ADMIN' ? 'View Appointments' : 'Book Appointment' }}
+				</button>
+			</div>
+		</div>
+		<div class="carousel-item active position-relative">
+			<img src="assets/car5.jpg" alt="Reliable Car Service" class="img-fluid w-100 h-100 object-fit-cover">
+			<div class="carousel-overlay">
+				<h2>Professional Auto-Repair</h2>
+				<p>Ensure safety and performance with regular maintenance.</p>
+				<button class="custom-btn" (click)="handleCarouselAction()">
+					{{ role === 'ADMIN' ? 'View Appointments' : 'Book Appointment' }}
+				</button>
+			</div>
+		</div>
+		<div class="carousel-item position-relative">
+			<img src="assets/car3.jpg" alt="Fuel Efficiency" class="img-fluid w-100 h-100 object-fit-cover">
+			<div class="carousel-overlay">
+				<h2>Fuel Efficiency</h2>
+				<p>Save money and reduce emissions with timely servicing.</p>
+				<button class="custom-btn" (click)="handleCarouselAction()">
+					{{ role === 'ADMIN' ? 'View Appointments' : 'Book Appointment' }}
+				</button>
+			</div>
+		</div>
+	</div>
+
+	<button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev">
+		<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+		<span class="visually-hidden">Previous</span>
+	</button>
+
+	<button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="next">
+		<span class="carousel-control-next-icon" aria-hidden="true"></span>
+		<span class="visually-hidden">Next</span>
+	</button>
+</div>
+
+<div class="why-choose-section">
+	<div class="why-choose-overlay">
+		<h2>Why Choose Us?</h2>
+		<p>We Offer Full Service Auto Repair & Maintenance</p>
+	</div>
+</div>
+
+<div class="container-fluid my-5">
+	<div class="row g-4 justify-content-center">
+		<div class="card text-center" style="width: 12rem;">
+			<img src="assets/002-diagnostic.png" class="card-img-top" alt="Diagnostics">
+			<div class="card-body">
+				<h5 class="card-title">Diagnostics</h5>
+				<p class="card-text">If your car needs a mobile diagnostic check done at your home or office, let us
+					come to
+					you.</p>
+			</div>
+		</div>
+
+		<div class="card text-center" style="width: 12rem;">
+			<img src="assets/003-painter.png" class="card-img-top" alt="Dent & Paint">
+			<div class="card-body">
+				<h5 class="card-title">Dent & Paint</h5>
+				<p class="card-text">We specialize in car dent repair and painting services for a range of models.</p>
+			</div>
+		</div>
+
+		<div class="card text-center" style="width: 12rem;">
+			<img src="assets/004-gas.png" class="card-img-top" alt="Oil / Lube / Filters">
+			<div class="card-body">
+				<h5 class="card-title">Oil / Lube / Filters</h5>
+				<p class="card-text">We offer oil & filter changes to boost performance and extend your vehicle's life.
+				</p>
+			</div>
+		</div>
+
+		<div class="card text-center" style="width: 12rem;">
+			<img src="assets/001-brakes.png" class="card-img-top" alt="Brakes">
+			<div class="card-body">
+				<h5 class="card-title">Brakes</h5>
+				<p class="card-text">We provide detailed quotes after a systematic brake evaluation.</p>
+			</div>
+		</div>
+
+		<div class="card text-center" style="width: 12rem;">
+			<img src="assets/005-suspension.png" class="card-img-top" alt="Suspension">
+			<div class="card-body">
+				<h5 class="card-title">Suspension</h5>
+				<p class="card-text">Protect yourself from road bumps with our suspension system services.</p>
+			</div>
+		</div>
+
+		<div class="card text-center" style="width: 12rem;">
+			<img src="assets/006-car.png" class="card-img-top" alt="Detailing">
+			<div class="card-body">
+				<h5 class="card-title">Detailing</h5>
+				<p class="card-text">Interior cleaning and restoration to recapture that new car look and smell.</p>
+			</div>
+		</div>
+
+	</div>
+</div>
+
+<div class="container py-5">
+	<h2 class="text-center mb-5">How AutoCare Works</h2>
+	<div class="row row-cols-1 row-cols-md-4 g-4 text-center">
+		<div class="col">
+			<div class="step-box">
+				<div class="step-number">01</div>
+				<div class="step-title">Choose</div>
+				<div class="step-desc">Choose your service from our wide range of offerings</div>
+			</div>
+		</div>
+		<div class="col">
+			<div class="step-box">
+				<div class="step-number">02</div>
+				<div class="step-title">Book</div>
+				<div class="step-desc">Make an appointment with us</div>
+			</div>
+		</div>
+		<div class="col">
+			<div class="step-box">
+				<div class="step-number">03</div>
+				<div class="step-title">Fair Pricing</div>
+				<div class="step-desc">Always get a fair quote</div>
+			</div>
+		</div>
+		<div class="col">
+			<div class="step-box">
+				<div class="step-number">04</div>
+				<div class="step-title">At Your Doorstep</div>
+				<div class="step-desc">Get a doorstep pick-up & drop facility</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="container">
+	<h2 class="text-center mb-4">AutoCare FAQs</h2>
+	<div class="accordion accordion-flush" id="accordionFlushExample">
+		<div class="accordion-item">
+			<h2 class="accordion-header" id="flush-headingOne">
+				<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+					data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
+					What services do you offer?
+				</button>
+			</h2>
+			<div id="flush-collapseOne" class="accordion-collapse collapse" aria-labelledby="flush-headingOne"
+				data-bs-parent="#accordionFlushExample">
+				<div class="accordion-body">
+					We offer a wide range of services including diagnostics, dent & paint, oil changes, brake repairs,
+					suspension
+					work, and detailing.
+				</div>
+			</div>
+		</div>
+
+		<div class="accordion-item">
+			<h2 class="accordion-header" id="flush-headingTwo">
+				<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+					data-bs-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo">
+					Do you provide doorstep service?
+				</button>
+			</h2>
+			<div id="flush-collapseTwo" class="accordion-collapse collapse" aria-labelledby="flush-headingTwo"
+				data-bs-parent="#accordionFlushExample">
+				<div class="accordion-body">
+					Yes, we offer convenient doorstep pick-up and drop-off services for your vehicle.
+				</div>
+			</div>
+		</div>
+
+		<div class="accordion-item">
+			<h2 class="accordion-header" id="flush-headingThree">
+				<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+					data-bs-target="#flush-collapseThree" aria-expanded="false" aria-controls="flush-collapseThree">
+					How do I book an appointment?
+				</button>
+			</h2>
+			<div id="flush-collapseThree" class="accordion-collapse collapse" aria-labelledby="flush-headingThree"
+				data-bs-parent="#accordionFlushExample">
+				<div class="accordion-body">
+					You can book an appointment directly through our website by clicking the "Book Appointment" button
+					or by calling
+					our service center.
+				</div>
+			</div>
+		</div>
+
+		<div class="accordion-item">
+			<h2 class="accordion-header" id="flush-headingFour">
+				<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+					data-bs-target="#flush-collapseFour" aria-expanded="false" aria-controls="flush-collapseFour">
+					Are your prices competitive?
+				</button>
+			</h2>
+			<div id="flush-collapseFour" class="accordion-collapse collapse" aria-labelledby="flush-headingFour"
+				data-bs-parent="#accordionFlushExample">
+				<div class="accordion-body">
+					Absolutely! We ensure fair and transparent pricing for all our services with no hidden charges.
+				</div>
+			</div>
+		</div>
+
+		<div class="accordion-item">
+			<h2 class="accordion-header" id="flush-headingFive">
+				<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+					data-bs-target="#flush-collapseFive" aria-expanded="false" aria-controls="flush-collapseFive">
+					Do you use genuine parts?
+				</button>
+			</h2>
+			<div id="flush-collapseFive" class="accordion-collapse collapse" aria-labelledby="flush-headingFive"
+				data-bs-parent="#accordionFlushExample">
+				<div class="accordion-body">
+					Yes, we use only genuine and manufacturer-approved parts to ensure the best performance and safety
+					for your vehicle.
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+</div>
+
+<app-footer></app-footer>

@@ -1,0 +1,25 @@
+<nav class="main-navbar navbar navbar-expand-lg navbar-dark bg-dark px-4 py-3 shadow-sm">
+	<div class="d-flex align-items-center me-auto">
+		<div class="brand text-white">
+			<h3 class="mb-0"><i class="fas fa-car me-2"></i>AutoCare</h3>
+		</div>
+	</div>
+
+	<app-adminnavbar *ngIf="role == 'ADMIN'"></app-adminnavbar>
+	<app-usernavbar *ngIf="role == 'USER'"></app-usernavbar>
+
+	<ul class="navbar-nav ms-auto d-flex align-items-center gap-3" *ngIf="!role">
+		<li class="nav-item">
+			<a class="nav-link text-light" routerLink="/register">
+				<i class="fas fa-user-plus me-1"></i> Register
+			</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link text-light" routerLink="/login">
+				<i class="fas fa-sign-in-alt me-1"></i> Login
+			</a>
+		</li>
+	</ul>
+</nav>
+
+<div class="neon-border-white"></div>

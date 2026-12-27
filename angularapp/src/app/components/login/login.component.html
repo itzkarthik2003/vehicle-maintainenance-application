@@ -1,0 +1,72 @@
+<app-navbar></app-navbar>
+<div class="container-fluid min-vh-100 d-flex p-0">
+	<!-- Left Image Section -->
+	<div class="col-md-6 d-none d-md-block p-0">
+		<img src="assets/loginpage.png" alt="Vehicle Service" class="img-fluid h-100 w-100 object-fit-cover">
+	</div>
+
+	<!-- Right Login Form Section -->
+	<div class="col-md-6 d-flex align-items-center justify-content-center bg-light">
+		<div class="card shadow p-4 login-card w-100" style="max-width: 400px;">
+			<h2 class="text-center mb-4">Login</h2>
+			<form [formGroup]="form" (ngSubmit)="login()">
+				<div class="mb-3">
+					<label class="form-label" for="username">User Name <span class="text-danger">*</span></label>
+					<input type="text" formControlName="username" class="form-control" />
+					<div *ngIf="form.controls.username?.invalid && (form.controls.username?.touched || form.controls.username?.dirty)"
+						class="error-text">
+						Username is required
+					</div>
+				</div>
+				<div class="mb-3">
+					<label class="form-label" for="password">Password <span class="text-danger">*</span></label>
+					<input type="password" formControlName="password" class="form-control" />
+					<div *ngIf="form.controls.password?.invalid && (form.controls.password?.touched || form.controls.password?.dirty)"
+						class="error-text">
+						Password is required
+					</div>
+				</div>
+				<div class="mb-3">
+					<button type="submit" [disabled]="form.invalid" class="btn btn-success w-100">Login</button>
+				</div>
+				<div class="text-center">
+					Don't have an account?
+					<a routerLink="/register" class="text-decoration-none text-primary">Register here</a>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+<!-- Error Modal -->
+<div class="modal fade animated-modal" id="dangerModal" tabindex="-1" aria-labelledby="dangerModalLabel"
+	aria-hidden="true">
+	<div class="modal-dialog modal-dialog-centered">
+		<div class="modal-content animate__animated animate__fadeInDown">
+			<div class="modal-header bg-danger text-white">
+				<h5 class="modal-title" id="dangerModalLabel">Error</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body">
+				Invalid Login Credentials
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-danger" data-bs-dismiss="modal">OK</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Success Modal -->
+<div class="modal fade" id="loginSuccessModal" tabindex="-1" aria-labelledby="loginSuccessModalLabel"
+	aria-hidden="true">
+	<div class="modal-dialog modal-dialog-centered">
+		<div class="modal-content">
+			<div class="modal-body text-center">
+				<h5 class="modal-title mb-3" id="loginSuccessModalLabel">Login Successful</h5>
+				<p>Welcome back! You have logged in successfully.</p>
+				<button type="button" class="btn btn-success mt-3" (click)="goToHome()">Okay</button>
+			</div>
+		</div>
+	</div>
+</div>

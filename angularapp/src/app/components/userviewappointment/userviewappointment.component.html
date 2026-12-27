@@ -1,0 +1,52 @@
+<app-navbar></app-navbar>
+<div class="services-section">
+	<div class="overlay"></div>
+	<div class="container mt-4 position-relative">
+		<h2 class="text-gradient text-center mb-4 animated-header">Appointment List</h2>
+		<div class="white-line"></div>
+
+		<div class="d-flex justify-content-end mb-3">
+			<label for="statusFilter" class="me-2 fw-bold">Filter by Status:</label>
+			<select id="statusFilter" class="form-select w-auto" [(ngModel)]="selectedStatus"
+				(change)="filterAppointments()">
+				<option value="All">All</option>
+				<option value="Approved">Approved</option>
+				<option value="Pending">Pending</option>
+				<option value="Rejected">Rejected</option>
+				<option value="Cancelled">Cancelled</option>
+				<option value="Completed">Completed</option>
+			</select>
+		</div>
+		<div class="alert alert-info text-center mt-4" *ngIf="filterAppointments().length == 0">
+			No Bookings Found
+		</div>
+
+		<!-- Appointment Cards -->
+		<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 table-animate"
+			*ngIf="filterAppointments().length != 0">
+			<div class="col" *ngFor="let appointment of filterAppointments(); let i = index">
+				<div class="card h-100 text-white" [ngClass]="{
+				  'gradient-approved': appointment.status?.toLowerCase() === 'approved',
+				  'gradient-pending': appointment.status == null || appointment.status?.toLowerCase() === 'pending',
+				  'gradient-rejected': appointment.status?.toLowerCase() === 'rejected',
+				  'gradient-cancelled': appointment.status?.toLowerCase() === 'cancelled',
+				  'gradient-completed': appointment.status?.toLowerCase() === 'completed'
+				}">
+					<div class="card-body">
+						<h5 class="card-title">{{ appointment.service.serviceName }}</h5>
+						<p class="card-text">
+							<strong>Price:</strong> ₹{{ appointment.service.servicePrice }}<br>
+							<strong>Vehicle Type:</strong> {{ appointment.service.typeOfVehicle }}<br>
+							<strong>Location:</strong> {{ appointment.location }}<br>
+							<strong>Date:</strong> {{ appointment.appointmentDate | date: 'yyyy-MM-dd' }}<br>
+						</p>
+						<div class="fw-bold">
+							Status: {{ appointment.status == null ? 'Pending' : appointment.status }}
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	</div>
+</div>

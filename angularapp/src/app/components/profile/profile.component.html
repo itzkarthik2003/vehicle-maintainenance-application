@@ -1,0 +1,69 @@
+<app-navbar></app-navbar>
+<div class="profile-section">
+	<div class="overlay"></div>
+	<div class="container mt-5 position-relative">
+		<div class="card p-4 profile-card">
+			<div class="d-flex justify-content-between align-items-center mb-4">
+				<h2 class="gradient-heading">User Profile</h2>
+				<img class="edit-icon" src="assets/edit.png" alt="Edit" (click)="toggleEdit()" />
+			</div>
+			<div *ngIf="!isEditMode">
+				<p><strong>Username:</strong> {{ user.username }}</p>
+				<p><strong>Email:</strong> {{ user.email }}</p>
+				<p><strong>Mobile Number:</strong> {{ user.mobileNumber }}</p>
+				<button class="btn btn-danger btn-sm w-100" (click)="openDeactivateModal(user.userId)">Deactivate
+					Account</button>
+				<div *ngIf="isUpdated" class="update-success mt-2">
+					Profile updated successfully!
+				</div>
+			</div>
+			<form *ngIf="isEditMode" [formGroup]="profileForm" (ngSubmit)="onSave()">
+				<div class="mb-3">
+					<label class="form-label" for="username">Username</label>
+					<input type="text" class="form-control" formControlName="username" readonly />
+				</div>
+				<div class="mb-3">
+					<label class="form-label" for="email">Email</label>
+					<input type="email" formControlName="email" class="form-control" />
+					<div *ngIf="profileForm.controls.email?.invalid && (profileForm.controls.email?.touched || profileForm.controls.email?.dirty)"
+						class="text-danger small">
+						<span *ngIf="profileForm.controls.email.errors?.required">Email is required</span>
+						<span *ngIf="profileForm.controls.email.errors?.email">Please enter a valid email</span>
+					</div>
+				</div>
+				<div class="mb-3">
+					<label class="form-label" for="mobileNumber">Mobile Number</label>
+					<input type="text" formControlName="mobileNumber" class="form-control" />
+					<div *ngIf="profileForm.controls.mobileNumber?.invalid && (profileForm.controls.mobileNumber?.touched || profileForm.controls.mobileNumber?.dirty)"
+						class="text-danger small">
+						<span *ngIf="profileForm.controls.mobileNumber.errors?.required">Mobile number is
+							required</span>
+						<span *ngIf="profileForm.controls.mobileNumber.errors?.pattern">Mobile number must be 10
+							digits</span>
+					</div>
+				</div>
+				<div class="d-flex justify-content-between">
+					<button type="submit" class="btn btn-success" [disabled]="profileForm.invalid">Update
+						Profile</button>
+					<button type="button" class="btn btn-secondary" (click)="toggleEdit()">Cancel</button>
+				</div>
+			</form>
+
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="confirmDeactivateModal" tabindex="-1" aria-labelledby="confirmDeactivateLabel"
+	aria-hidden="true">
+	<div class="modal-dialog modal-dialog-centered">
+		<div class="modal-content">
+			<div class="modal-body text-center">
+				<p>Are you sure you want to deactivate your account?</p>
+				<div class="d-flex justify-content-center gap-3 mt-3">
+					<button type="button" class="btn btn-danger" (click)="confirmDeactivate()">Deactivate</button>
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

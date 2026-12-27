@@ -1,0 +1,79 @@
+<app-navbar></app-navbar>
+<div class="container mt-4">
+	<h2 class="mb-4 text-center text-gradient text-white">Customer List</h2>
+	<div class="white-line"></div>
+
+	<div class="container mb-4">
+		<div class="input-group mb-3 justify-content-center">
+			<input type="text" class="form-control" placeholder="Enter the username" [(ngModel)]="searchText">
+			<button class="btn btn-success" (click)="search()">Search</button>
+		</div>
+
+		<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" *ngIf="users.length > 0">
+			<div *ngFor="let user of users; let i = index">
+				<div class="col" *ngIf="user.userRole !== 'ADMIN'">
+					<div class="card h-100 shadow-sm" [ngClass]="user.active ? 'active-card' : 'inactive-card'">
+						<div class="card-body">
+							<h5 class="card-title">{{ user.username }}</h5>
+							<p class="card-text"><strong>Email:</strong> {{ user.email }}</p>
+							<p class="card-text"><strong>Mobile:</strong> {{ user.mobileNumber }}</p>
+							<p class="card-text"><strong>Role:</strong> {{ user.userRole }}</p>
+							<button class="btn btn-danger btn-sm w-100" *ngIf="user.active"
+								(click)="openDeactivateModal(user.userId)">Deactivate
+								User</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div *ngIf="users.length == 0" class="no-data">
+			No customers found
+		</div>
+	</div>
+
+	<!-- Search Modal (remains largely the same) -->
+	<div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+		<div class="modal-dialog modal-lg custom-modal-width modal-dialog-centered">
+			<div class="modal-content">
+				<div class="modal-header justify-content-center">
+				</div>
+				<div class="modal-body">
+					<ng-container *ngIf="filteredUser.length > 0; else notFound">
+						<h5 class="modal-title text-center" id="searchModalLabel">Found Customer</h5>
+						<div *ngFor="let user of filteredUser; let i = index" class="mb-4">
+							<p><strong>Username:</strong> {{ user.username }}</p>
+							<p><strong>Email:</strong> {{ user.email }}</p>
+							<p><strong>Mobile:</strong> {{ user.mobileNumber }}</p>
+							<p><strong>Role:</strong> {{ user.userRole }}</p>
+							<p *ngIf="user.active"><strong>Status:</strong> Active </p>
+							<p *ngIf="!user.active"><strong>Status:</strong> Inactive </p>
+						</div>
+					</ng-container>
+					<ng-template #notFound>
+						<p class="text-danger text-center">No matching customers found.</p>
+					</ng-template>
+				</div>
+				<div class="modal-footer justify-content-center">
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Confirm Deactivate Modal (remains the same) -->
+<div class="modal fade" id="confirmDeactivateModal" tabindex="-1" aria-labelledby="confirmDeactivateLabel"
+	aria-hidden="true">
+	<div class="modal-dialog modal-dialog-centered">
+		<div class="modal-content">
+			<div class="modal-body text-center">
+				<p>Are you sure you want to deactivate this customer?</p>
+				<div class="d-flex justify-content-center gap-3 mt-3">
+					<button type="button" class="btn btn-danger" (click)="confirmDeactivate()">Deactivate</button>
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

@@ -1,0 +1,103 @@
+<app-navbar></app-navbar>
+<div class="container-fluid min-vh-100 d-flex p-0">
+    <!-- Left Image Section -->
+    <div class="col-md-6 d-none d-md-block p-0">
+        <div class="h-100 w-100 overflow-hidden">
+            <img src="assets/loginpage.png" alt="Vehicle Service" class="w-100 h-100"
+                style="object-fit: cover; min-height: 100vh;">
+        </div>
+    </div>
+
+    <!-- Right Registration Form Section -->
+    <div class="col-md-6 d-flex align-items-center justify-content-center bg-light">
+        <div class="card shadow p-4 login-card w-100 my-2" style="max-width: 500px;">
+            <h2 class="text-center mb-4">Registration Form</h2>
+            <form [formGroup]="registrationForm" (ngSubmit)="register()">
+                <div class="mb-3">
+                    <label for="username" class="form-label">Username <span class="text-danger">*</span></label>
+                    <input type="text" formControlName="username" class="form-control" />
+                    <div *ngIf="registrationForm.controls.username?.invalid && (registrationForm.controls.username?.touched || registrationForm.controls.username?.dirty)"
+                        class="text-danger small">
+                        Username is required
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                    <input type="email" formControlName="email" class="form-control" />
+                    <div *ngIf="registrationForm.controls.email?.invalid && (registrationForm.controls.email?.touched || registrationForm.controls.email?.dirty)"
+                        class="text-danger small">
+                        <span *ngIf="registrationForm.controls.email.errors?.required">Email is required</span>
+                        <span *ngIf="registrationForm.controls.email.errors?.email">Please enter a valid email</span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password <span class="text-danger">*</span></label>
+                    <input type="password" formControlName="password" class="form-control" />
+                    <div *ngIf="registrationForm.controls.password?.invalid && (registrationForm.controls.password?.touched || registrationForm.controls.password?.dirty)"
+                        class="text-danger small">
+                        <span *ngIf="registrationForm.controls.password.errors?.required">Password is required</span>
+                        <span *ngIf="registrationForm.controls.password.errors?.pattern">
+                            Password must include at least one uppercase letter, one lowercase letter, one digit,
+                            one special character, and minimum 8 characters required
+                        </span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="confirmPassword" class="form-label">Confirm Password <span
+                            class="text-danger">*</span></label>
+                    <input type="password" formControlName="confirmPassword" class="form-control" />
+                    <div *ngIf="registrationForm.controls.confirmPassword?.invalid && (registrationForm.controls.confirmPassword?.touched || registrationForm.controls.confirmPassword?.dirty)"
+                        class="text-danger small">
+                        <span *ngIf="registrationForm.controls.confirmPassword.errors?.required">Confirm password is
+                            required</span>
+                    </div>
+                    <div class="text-danger small">
+                        <span
+                            *ngIf="registrationForm.errors?.mismatchError && (registrationForm.controls.confirmPassword?.touched || registrationForm.controls.confirmPassword?.dirty)">
+                            Passwords do not match
+                        </span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="mobileNumber" class="form-label">Mobile Number <span
+                            class="text-danger">*</span></label>
+                    <input type="text" formControlName="mobileNumber" class="form-control" />
+                    <div *ngIf="registrationForm.controls.mobileNumber?.invalid && (registrationForm.controls.mobileNumber?.touched || registrationForm.controls.mobileNumber?.dirty)"
+                        class="text-danger small">
+                        <span *ngIf="registrationForm.controls.mobileNumber.errors?.required">Mobile number is
+                            required</span>
+                        <span *ngIf="registrationForm.controls.mobileNumber.errors?.pattern">Mobile number must be 10
+                            digits</span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <button type="submit" [disabled]="registrationForm.invalid"
+                        class="btn btn-primary w-100">Register</button>
+                </div>
+
+                <div class="text-center">
+                    Already have an account?
+                    <a routerLink="/login" class="text-decoration-none text-primary">Login</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Success Modal -->
+<div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center p-4">
+            <div class="modal-body">
+                <h5 class="modal-title text-success mb-3" id="successModalLabel">Registration Successful</h5>
+                <p>Your account has been created successfully.</p>
+                <button type="button" class="btn btn-success mt-3" (click)="goToLogin()">Okay</button>
+            </div>
+        </div>
+    </div>
+</div>

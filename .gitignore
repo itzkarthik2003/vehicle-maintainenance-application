@@ -1,0 +1,5 @@
+target/
+node_modules/
+logs/
+app.constant.ts
+package-lock.json

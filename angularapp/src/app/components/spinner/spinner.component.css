@@ -1,0 +1,65 @@
+.spinner-overlay {
+	position: fixed;
+	top: 0;
+	left: 0;
+	height: 100%;
+	width: 100%;
+	z-index: 1002;
+	display: flex;
+	background-color: rgb(34, 34, 34);
+	align-items: center;
+	justify-content: center;
+}
+
+.car-loader {
+	position: relative;
+	width: 164px;
+	height: 164px;
+	border-radius: 50%;
+	z-index: 1000;
+	filter: blur(1.2px);
+	animation: rotate 1s linear infinite;
+}
+
+.car-loader::before {
+	content: '';
+	position: absolute;
+	width: 20px;
+	height: 40px;
+	border: 1px solid #FF3D00;
+	border-width: 12px 2px 7px;
+	border-radius: 2px 2px 1px 1px;
+	box-sizing: border-box;
+	transform: rotate(45deg) translate(24px, -10px);
+	background-image:
+		linear-gradient(#FF3D00 20px, transparent 0),
+		linear-gradient(#FF3D00 30px, transparent 0),
+		linear-gradient(#FF3D00 30px, transparent 0);
+	background-size: 10px 12px, 1px 30px, 1px 30px;
+	background-repeat: no-repeat;
+	background-position: center, 12px 0px, 3px 0px;
+}
+
+.car-loader::after {
+	content: '';
+	position: absolute;
+	height: 4px;
+	width: 4px;
+	left: 20px;
+	top: 47px;
+	border-radius: 50%;
+	color: white;
+	box-shadow:
+		-4px 7px 2px white, -7px 16px 3px 1px white,
+		-11px 24px 4px 1px white, -6px 24px 4px 1px white,
+		-14px 35px 6px 2px white, -5px 36px 8px 2px white,
+		-5px 45px 8px 2px white, -14px 49px 8px 2px white,
+		6px 60px 11px 1px white, -11px 66px 11px 1px white,
+		11px 75px 13px white, -1px 82px 15px white;
+}
+
+@keyframes rotate {
+	to {
+		transform: rotate(360deg);
+	}
+}

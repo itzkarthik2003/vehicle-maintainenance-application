@@ -1,0 +1,120 @@
+.profile-section {
+    position: relative;
+    min-height: 100vh;
+    background-image: url('angularapp/src/assets/background.webp');
+    background-color: #000;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 10px 0;
+}
+
+.profile-section .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 1;
+}
+
+.profile-section .container {
+    position: relative;
+    z-index: 2;
+}
+
+.profile-card {
+    max-width: 400px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 12px;
+    background-color: #1a1a1a;
+    box-shadow: 0 8px 20px rgba(255, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: popIn 0.6s ease-out;
+    color: #fff;
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.profile-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(255, 0, 0, 0.4);
+}
+
+.edit-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    vertical-align: middle;
+    padding: 2px;
+    cursor: pointer;
+    transition: box-shadow 0.3s ease;
+}
+
+.edit-icon:hover {
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.8);
+}
+
+.update-success {
+    background-color: #b71c1c;
+    color: #ffebee;
+    padding: 10px 15px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    border: 1px solid #f44336;
+}
+
+.text-danger {
+    font-size: 0.875rem;
+    color: #ff1744;
+}
+
+.form-control {
+    background-color: #1e1e1e;
+    color: #ffffff;
+    border: 1px solid #ff1744;
+}
+
+.form-control:focus {
+    border-color: #ff1744;
+    box-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+}
+
+.btn-success {
+    background-color: #ff1744;
+    border-color: #ff1744;
+}
+
+.btn-success:hover {
+    background-color: #d50000;
+    border-color: #b71c1c;
+}
+
+.btn-secondary {
+    background-color: #555;
+    border-color: #555;
+}
+
+.btn-secondary:hover {
+    background-color: #444;
+    border-color: #333;
+}
+
+.gradient-heading {
+    background: linear-gradient(to right, #ff1744, #ffffff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}

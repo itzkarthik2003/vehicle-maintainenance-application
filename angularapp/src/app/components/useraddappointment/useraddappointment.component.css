@@ -1,0 +1,244 @@
+.services-section {
+	position: relative;
+	min-height: 100vh;
+	background-image: url('angularapp/src/assets/background.webp');
+	background-color: #121212;
+	/* Replace with actual image path */
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+	padding: 10px 0;
+}
+
+.services-section .overlay {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background-color: rgba(0, 0, 0, 0.5);
+	/* 50% transparent black */
+	z-index: 1;
+}
+
+.services-section .container {
+	position: relative;
+	z-index: 2;
+}
+
+/* Blue line under heading */
+.white-line {
+	width: 100%;
+	height: 3px;
+	background-color: white;
+	box-shadow: 0 0 8px white, 0 0 16px white, 0 0 24px white;
+	border-radius: 2px;
+	margin-bottom: 20px;
+	animation: whiteGlow 1.5s infinite alternate;
+}
+
+/* Optional glowing animation */
+@keyframes whiteGlow {
+	from {
+		box-shadow: 0 0 10px white, 0 0 20px white;
+	}
+
+	to {
+		box-shadow: 0 0 20px white, 0 0 40px white;
+	}
+}
+
+/* Header animation */
+@keyframes slideDown {
+	from {
+		opacity: 0;
+		transform: translateY(-20px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.animated-header {
+	animation: slideDown 0.6s ease-out;
+}
+
+/* Table fade-in animation */
+@keyframes zoomFade {
+	from {
+		opacity: 0;
+		transform: scale(0.95);
+	}
+
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+.table-animate {
+	animation: zoomFade 0.6s ease-out;
+}
+
+/* No appointments message */
+.alert-info {
+	background-color: #1e1e2f;
+	color: #ccc;
+	border: 1px solid #444;
+}
+
+/* Card styling */
+.card {
+	background-color: #292938;
+	/* Dark base */
+	color: #f1f1f1;
+	/* Light text */
+	border-radius: 12px;
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+	animation: fadeInUp 0.5s ease-out;
+}
+
+.card:hover {
+	transform: translateY(-5px);
+	box-shadow: 0 10px 24px rgba(255, 255, 255, 0.1);
+}
+
+/* Card content */
+.card-title {
+	font-size: 1.25rem;
+	font-weight: bold;
+	color: #ffffff;
+}
+
+.card-text {
+	font-size: 0.95rem;
+	color: #cccccc;
+}
+
+/* Form labels */
+.form-label {
+	font-weight: 500;
+	color: #dddddd;
+}
+
+/* Input focus effects */
+input[type="date"]:focus,
+select:focus {
+	border-color: #ffffff;
+	box-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+	outline: none;
+	background-color: #2c2c3c;
+	color: #ffffff;
+}
+
+/* Select dropdown */
+.form-select {
+	background-color: #2c2c3c;
+	color: #ffffff;
+	border: 1px solid #444;
+}
+
+/* Button styling */
+.btn-primary {
+	background-color: #007bff;
+	border: none;
+	color: white;
+}
+
+.btn-secondary {
+	background-color: #555;
+	border: none;
+	color: white;
+}
+
+.btn:hover {
+	transform: scale(1.03);
+	opacity: 0.9;
+}
+
+/* Pagination styling */
+.pagination {
+	background-color: transparent;
+}
+
+.pagination .page-link {
+	background-color: #2a2a3b;
+	/* Dark background */
+	color: #f1f1f1;
+	/* Light text */
+	border: 1px solid #444;
+	transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.pagination .page-link:hover {
+	background-color: #3a3a4f;
+	transform: scale(1.05);
+}
+
+.pagination .page-item.active .page-link {
+	background-color: #007bff;
+	/* Highlight color */
+	border-color: #007bff;
+	color: white;
+}
+
+.pagination .page-item.disabled .page-link {
+	color: #888;
+	background-color: #1e1e2f;
+	border-color: #444;
+}
+
+/* Fade-in animation for cards */
+@keyframes fadeInUp {
+	from {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* Input focus effects */
+input[type="date"]:focus,
+select:focus {
+	border-color: #007bff;
+	box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+	outline: none;
+}
+
+/* Error messages */
+.text-danger {
+	font-size: 0.85rem;
+}
+
+/* Modal styling */
+.modal-content {
+	border-radius: 10px;
+	box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header.bg-success {
+	background-color: #28a745;
+}
+
+.modal-footer .btn-success {
+	font-weight: bold;
+}
+
+.text-purple {
+	color: #6f42c1;
+	/* Bootstrap purple */
+}
+
+.text-gradient {
+	background: linear-gradient(90deg, #ff6a00, #ee0979);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	font-weight: bold;
+}

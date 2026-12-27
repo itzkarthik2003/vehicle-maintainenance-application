@@ -1,0 +1,69 @@
+<app-navbar></app-navbar>
+
+<div class="container mt-4">
+	<h2 class="text-gradient text-center mb-4 animated-header">Requested Appointments</h2>
+	<div class="white-line"></div>
+
+	<!-- No Appointments Message -->
+	<div class="d-flex justify-content-center align-items-center no-appointments" *ngIf="userAppointments.length == 0">
+		No Services Found
+	</div>
+
+	<!-- Card Layout for Appointments -->
+	<div class="row table-animate" *ngIf="userAppointments.length != 0">
+		<div class="col-md-4 mb-4" *ngFor="let appointment of userAppointments; let i = index">
+			<div class="card shadow neon-card h-100">
+				<div class="card-body">
+					<h5 class="card-title text-center text-dark">📌 Appointment {{ i + 1 }}</h5>
+					<p><strong>Service:</strong> {{ appointment.service.serviceName }}</p>
+					<p><strong>Price:</strong> ₹{{ appointment.service.servicePrice }}</p>
+					<p><strong>Vehicle:</strong> {{ appointment.service.typeOfVehicle }}</p>
+					<p><strong>Date:</strong> {{ appointment.appointmentDate | date: 'yyyy-MM-dd' }}</p>
+					<p><strong>Location:</strong> {{ appointment.location }}</p>
+					<p><strong>Username:</strong> {{ appointment.user.username }}</p>
+
+					<div class="mb-2">
+						<strong>Status:</strong>
+						<select class="form-select form-select-sm mt-1" [ngClass]="{
+                        'bg-success text-white': appointment.status === 'Approved',
+                        'bg-secondary text-white': appointment.status === 'Pending',
+                        'bg-danger text-white': appointment.status === 'Rejected',
+						'bg-primary-color text-white': appointment.status === 'Completed'
+                      }" [(ngModel)]="appointment.status" (change)="onChange(appointment)">
+							<option value="Approved" class="bg-success text-white">Approved</option>
+							<option value="Pending" class="bg-secondary text-white">Pending</option>
+							<option value="Rejected" class="bg-danger text-white">Rejected</option>
+							<option value="Completed" class="bg-primary-color text-white">Completed</option>
+						</select>
+					</div>
+
+					<button class="btn btn-danger w-100" [disabled]="appointment.status === 'Cancelled'"
+						(click)="deleteAppointment(appointment.appointmentId)">
+						Delete
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Delete Confirmation Modal -->
+	<div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-labelledby="deleteConfirmLabel"
+		aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered">
+			<div class="modal-content">
+				<div class="modal-header bg-warning text-dark">
+					<h5 class="modal-title" id="deleteConfirmLabel">Confirm Deletion</h5>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body">
+					Are you sure you want to delete this appointment?
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-success" (click)="confirmDelete()"
+						data-bs-dismiss="modal">Yes</button>
+					<button type="button" class="btn btn-danger" data-bs-dismiss="modal">No</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

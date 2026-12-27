@@ -1,0 +1,23 @@
+{
+    "appointments": [
+      {
+        "id": 1,
+        "serviceName": "Bike Maintenance",
+        "servicePrice": 300,
+        "vehicleType": "Bike",
+        "location": "Chennai",
+        "appointmentDate": "2025-08-01",
+        "status": "Approved"
+      },
+      {
+        "id": 2,
+        "serviceName": "Car Interior Cleaning",
+        "servicePrice": 700,
+        "vehicleType": "Car",
+        "location": "Hyderabad",
+        "appointmentDate": "2025-08-01",
+        "status": "Pending"
+      }
+    ]
+  }
+  

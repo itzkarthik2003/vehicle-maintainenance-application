@@ -1,0 +1,88 @@
+/* Background container with GIF */
+.background-container {
+	background-image: url('https://media1.tenor.com/m/2cu85MyIcD4AAAAC/realshibes-realshibespodcast.gif');
+	background-size: cover;
+	background-repeat: no-repeat;
+	background-position: center;
+	min-height: 100vh;
+	width: 100%;
+	position: relative;
+	z-index: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* Card styling */
+.card {
+	border-radius: 12px;
+	transition: transform 0.3s ease;
+	z-index: 1;
+	background-color: #2b2b37;
+	color: #f1f1f1;
+	/* Slight transparency for better contrast */
+	backdrop-filter: blur(5px);
+	animation: popIn 0.6s ease-out;
+	/* Optional: adds blur behind the card */
+}
+
+/* Fun pop-in animation */
+@keyframes popIn {
+	from {
+		opacity: 0;
+		transform: scale(0.95);
+	}
+
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+
+.card:hover {
+	transform: scale(1.02);
+}
+
+select,
+input {
+	width: 100%;
+	padding: 10px;
+	border-radius: 6px;
+	border: 1px solid #444;
+	background-color: #5b5b60;
+	color: #ffffff;
+	box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+	transition: border-color 0.3s ease;
+}
+
+select,
+input:focus {
+	border-color: #00bfff;
+	background-color: #5b5b60;
+	color: #ffffff;
+	outline: none;
+	box-shadow: 0 0 5px rgba(0, 191, 255, 0.3);
+}
+
+::placeholder {
+	color: white;
+	opacity: 1;
+}
+
+/* Modal styling */
+.modal-content {
+	border-radius: 12px;
+	box-shadow: 0 8px 20px rgba(0, 128, 0, 0.2);
+}
+
+button:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+.text-gradient {
+	background: linear-gradient(90deg, #ff6a00, #ee0979);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	font-weight: bold;
+}
